@@ -1,0 +1,24 @@
+name = "EtherCellNeighbors"
+uuid = "362008ee-0c42-4549-afe5-a90578855255"
+authors = ["ChenyuBao <chenyu.bao@outlook.com>"]
+version = "0.1.0"
+
+[deps]
+Atomix = "a9b6321e-bd34-4604-b9c9-b65b8de01458"
+EtherArrays = "73c2380e-57df-4bce-8a8d-9b9b8436c78c"
+EtherDevices = "ff51bbf4-4a42-4211-971e-208ae71b149b"
+EtherElems = "8bfbd59c-b63a-4927-9589-418fcc3c48d0"
+EtherMaths = "e9131f1e-6ff8-4b70-992e-15574141dedc"
+KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[compat]
+Atomix = ">=1.1.2"
+EtherArrays = ">=0.1.0"
+EtherDevices = ">=0.1.5"
+EtherElems = ">=0.1.1"
+EtherMaths = ">=0.1.2"
+KernelAbstractions = ">=0.9.39"
+StaticArrays = ">=1.9.16"
+Test = ">=1.11.0"
