@@ -11,6 +11,7 @@ export AbstractDomain, Domain
 export gap, gap2, gaps, invgaps, x1, x2, ns, n, nlayers
 export inside
 export c2lindex, l2cindex, p2cindex, p2lindex
+export circulate!
 
 abstract type AbstractDomain{Ti<:Integer,Tf<:AbstractFloat,N} end
 
