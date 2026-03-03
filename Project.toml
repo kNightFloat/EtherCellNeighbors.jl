@@ -1,7 +1,7 @@
 name = "EtherCellNeighbors"
 uuid = "362008ee-0c42-4549-afe5-a90578855255"
 authors = ["ChenyuBao <chenyu.bao@outlook.com>"]
-version = "0.1.0"
+version = "0.1.1"
 
 [deps]
 Atomix = "a9b6321e-bd34-4604-b9c9-b65b8de01458"

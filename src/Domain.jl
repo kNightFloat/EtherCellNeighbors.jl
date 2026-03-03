@@ -172,3 +172,114 @@ end
     c = p2cindex(domain, x)
     return c2lindex(domain, c)
 end
+
+# * ========== circulate!(domain, periodic, x) ========== * #
+
+@inline function circulate!(
+    ::Domain{Ti,Tf,N},
+    ::AbstractPeriodic{N},
+    x::StaticVector{N,<:AbstractFloat},
+) where {Ti<:Integer,Tf<:AbstractFloat,N}
+    return x
+end
+
+@inline function circulate!(
+    domain::Domain{Ti,Tf,2},
+    ::Periodic2D{true,false},
+    x::StaticVector{2,<:AbstractFloat},
+) where {Ti<:Integer,Tf<:AbstractFloat}
+    dx = x[1] < x1(domain)[1] ? spans(domain)[1] : (x[1] > x2(domain)[1] ? -spans(domain)[1] : 0)
+    x[1] += dx
+    return x
+end
+
+@inline function circulate!(
+    domain::Domain{Ti,Tf,2},
+    ::Periodic2D{false,true},
+    x::StaticVector{2,<:AbstractFloat},
+) where {Ti<:Integer,Tf<:AbstractFloat}
+    dy = x[2] < x1(domain)[2] ? spans(domain)[2] : (x[2] > x2(domain)[2] ? -spans(domain)[2] : 0)
+    x[2] += dy
+    return x
+end
+
+@inline function circulate!(
+    domain::Domain{Ti,Tf,2},
+    ::Periodic2D{true,true},
+    x::StaticVector{2,<:AbstractFloat},
+) where {Ti<:Integer,Tf<:AbstractFloat}
+    circulate!(domain, Periodic2D{true,false}(), x)
+    circulate!(domain, Periodic2D{false,true}(), x)
+    return x
+end
+
+@inline function circulate!(
+    domain::Domain{Ti,Tf,3},
+    ::Periodic3D{true,false,false},
+    x::StaticVector{3,<:AbstractFloat},
+) where {Ti<:Integer,Tf<:AbstractFloat}
+    dx = x[1] < x1(domain)[1] ? spans(domain)[1] : (x[1] > x2(domain)[1] ? -spans(domain)[1] : 0)
+    x[1] += dx
+    return x
+end
+
+@inline function circulate!(
+    domain::Domain{Ti,Tf,3},
+    ::Periodic3D{false,true,false},
+    x::StaticVector{3,<:AbstractFloat},
+) where {Ti<:Integer,Tf<:AbstractFloat}
+    dy = x[2] < x1(domain)[2] ? spans(domain)[2] : (x[2] > x2(domain)[2] ? -spans(domain)[2] : 0)
+    x[2] += dy
+    return x
+end
+
+@inline function circulate!(
+    domain::Domain{Ti,Tf,3},
+    ::Periodic3D{false,false,true},
+    x::StaticVector{3,<:AbstractFloat},
+) where {Ti<:Integer,Tf<:AbstractFloat}
+    dz = x[3] < x1(domain)[3] ? spans(domain)[3] : (x[3] > x2(domain)[3] ? -spans(domain)[3] : 0)
+    x[3] += dz
+    return x
+end
+
+@inline function circulate!(
+    domain::Domain{Ti,Tf,3},
+    ::Periodic3D{true,true,false},
+    x::StaticVector{3,<:AbstractFloat},
+) where {Ti<:Integer,Tf<:AbstractFloat}
+    circulate!(domain, Periodic3D{true,false,false}(), x)
+    circulate!(domain, Periodic3D{false,true,false}(), x)
+    return x
+end
+
+@inline function circulate!(
+    domain::Domain{Ti,Tf,3},
+    ::Periodic3D{true,false,true},
+    x::StaticVector{3,<:AbstractFloat},
+) where {Ti<:Integer,Tf<:AbstractFloat}
+    circulate!(domain, Periodic3D{true,false,false}(), x)
+    circulate!(domain, Periodic3D{false,false,true}(), x)
+    return x
+end
+
+@inline function circulate!(
+    domain::Domain{Ti,Tf,3},
+    ::Periodic3D{false,true,true},
+    x::StaticVector{3,<:AbstractFloat},
+) where {Ti<:Integer,Tf<:AbstractFloat}
+    circulate!(domain, Periodic3D{false,true,false}(), x)
+    circulate!(domain, Periodic3D{false,false,true}(), x)
+    return x
+end
+
+@inline function circulate!(
+    domain::Domain{Ti,Tf,3},
+    ::Periodic3D{true,true,true},
+    x::StaticVector{3,<:AbstractFloat},
+) where {Ti<:Integer,Tf<:AbstractFloat}
+    circulate!(domain, Periodic3D{true,false,false}(), x)
+    circulate!(domain, Periodic3D{false,true,false}(), x)
+    circulate!(domain, Periodic3D{false,false,true}(), x)
+    return x
+end
